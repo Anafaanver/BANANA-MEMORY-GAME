@@ -1,0 +1,222 @@
+/* styles.css */
+body {
+  background-image: url('./assets/bg.jpg');
+  background-size: cover;
+  background-position: center;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.game-container {
+  padding: 20px;
+  text-align: center;
+  min-height: 90vh;
+  transition: background 0.6s ease;
+}
+
+/* THEMES */
+.tropical {
+  background: linear-gradient(135deg, #ffefba, #ffc3a0);
+}
+.neon {
+  background: linear-gradient(135deg, #7f00ff, #e100ff);
+  color: #fff;
+}
+.dark {
+  background: linear-gradient(135deg, #232526, #414345);
+  color: #fff;
+}
+.pastel {
+  background: linear-gradient(135deg, #ffd6ff, #c8b6ff);
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffffbb;
+  padding: 10px 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.controls select,
+.controls button {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  margin-left: 6px;
+  cursor: pointer;
+}
+
+/* Timer */
+.timer {
+  position: relative;
+  width: 200px;
+  height: 20px;
+  background: #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.timer-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #ff9800;
+  transition: width 1s linear;
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+.flip-card {
+  width: 80px;
+  height: 100px;
+  perspective: 800px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+/* ✅ automatic and manual flip animations */
+.flip-inner.show-answer {
+  transform: rotateY(180deg);
+}
+
+.flip-card.flip .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px #0003;
+}
+
+.flip-front {
+  background: #fff;
+}
+
+.flip-back {
+  background: #ffb300;
+  color: white;
+  transform: rotateY(180deg);
+}
+
+.question-img {
+  max-width: 260px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px #0003;
+}
+
+.message {
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.actions button {
+  margin: 10px 5px;
+  padding: 8px 16px;
+  background: #ffb300;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.actions button:hover {
+  background: #ff9800;
+}
+
+/* Auth Pages */
+.auth-page {
+  max-width: 400px;
+  margin: 60px auto;
+  background: #ffffffcc;
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 6px 15px #0002;
+}
+.auth-page h2 {
+  margin-bottom: 15px;
+}
+.auth-page form {
+  display: flex;
+  flex-direction: column;
+}
+.auth-page input {
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.auth-page button {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #ffb300;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth-page button:hover {
+  background: #ff9800;
+}
+.auth-page .error {
+  color: red;
+  font-size: 14px;
+}
+
+/* Scoreboard Page */
+.scoreboard-page {
+  max-width: 400px;
+  margin: 50px auto;
+  background: #ffffffbb;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 10px #0002;
+}
+.scoreboard-page ul {
+  list-style: none;
+  padding: 0;
+}
+.scoreboard-page li {
+  margin: 8px 0;
+  font-weight: 500;
+}
+.logo {
+  display: block;
+  margin: 0 auto 15px auto;
+  width: 80px;        /* you can change this size */
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
