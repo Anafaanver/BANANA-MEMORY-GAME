@@ -12,6 +12,8 @@ import {
   limit,
 } from "firebase/firestore";
 import "../styles.css";
+import Cookies from "js-cookie";
+
 
 const BANANA_API = "https://marcconrad.com/uob/banana/api.php?out=json&base64=no";
 const MAX_LEVEL = 5;
@@ -58,6 +60,22 @@ export default function Game() {
       setMsg("Failed to load question");
     }
   };
+useEffect(() => {
+  const activeUser = Cookies.get("userSession");
+  if (!activeUser) {
+    window.location.href = "/";
+    return;
+  }
+}, []);
+// ⭐ Save score to session cookie whenever it changes
+useEffect(() => {
+  Cookies.set("lastScore", score);
+}, [score]);
+
+// ⭐ Save level to session cookie whenever it changes
+useEffect(() => {
+  Cookies.set("lastLevel", level);
+}, [level]);
 
   useEffect(() => {
     if (!gameOver) fetchQuestion();
@@ -127,6 +145,7 @@ export default function Game() {
 
   return (
     <div className={`game-container ${theme}`}>
+     
 
       {/* TOP BAR */}
       <div className="controls">
@@ -149,7 +168,16 @@ export default function Game() {
             <option value="pastel">🌸 Pastel</option>
           </select>
 
-          <button onClick={() => signOut(auth)}>Logout</button>
+          <button
+  onClick={() => {
+    Cookies.remove("userSession");
+    Cookies.remove("loggedInAt");
+    signOut(auth);
+  }}
+>
+  Logout
+</button>
+
         </div>
       </div>
 
@@ -164,6 +192,26 @@ export default function Game() {
           <h2>🎉 Game Over!</h2>
 
           <p>Your Final Score: <b>{score}</b></p>
+              {/* SESSION INFO BOX */}
+    <div
+      style={{
+        background: "rgba(255,255,255,0.85)",
+        padding: "15px",
+        borderRadius: "12px",
+        margin: "20px auto",
+        maxWidth: "300px",
+        boxShadow: "0 4px 10px rgba(0,0,0,0.2)",
+        fontSize: "15px",
+        fontWeight: "600"
+      }}
+    >
+      <h3 style={{ marginBottom: "10px" }}>📌 Last Session Info</h3>
+      <p>👤 User: <b>{Cookies.get("userSession")}</b></p>
+      <p>⭐ Previous Score: <b>{Cookies.get("lastScore") || "0"}</b></p>
+      <p>🎯 Highest Level: <b>{Cookies.get("lastLevel") || "0"}</b></p>
+      <p>⏱ Logged In At: <b>{Cookies.get("loggedInAt")?.slice(0, 19) || "N/A"}</b></p>
+    </div>
+
           <p>You Reached Level: <b>{Math.min(level - 1, MAX_LEVEL)}</b></p>
 <h3 style={{ marginTop: 20, marginBottom: 10, color: "#333" }}>
   🏆 Top Players
