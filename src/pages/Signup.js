@@ -1,10 +1,10 @@
 // src/pages/Signup.js
 import React, { useState } from "react";
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import { auth, db } from "../firebaseConfig";
-import { useNavigate, Link } from "react-router-dom";
+import { createUserWithEmailAndPassword, signInWithPopup } from "firebase/auth";
+import { auth, googleProvider } from "../firebaseConfig";
+import { Link, useNavigate } from "react-router-dom";
 import "../styles.css";
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import logo from "../assets/logo.png";
 
 export default function Signup() {
   const [email, setEmail] = useState("");
@@ -14,25 +14,29 @@ export default function Signup() {
 
   const handleSignup = async (e) => {
     e.preventDefault();
-    setError("");
     try {
-      const cred = await createUserWithEmailAndPassword(auth, email, password);
-      // optional: record user profile in Firestore
-      await addDoc(collection(db, "users"), {
-        uid: cred.user.uid,
-        email,
-        createdAt: serverTimestamp(),
-      });
+      await createUserWithEmailAndPassword(auth, email, password);
       navigate("/game");
-    } catch (err) {
-      console.error(err);
-      setError("Unable to create account. Try again.");
+    } catch {
+      setError("Signup failed. Try another email.");
+    }
+  };
+
+  const googleSignup = async () => {
+    try {
+      await signInWithPopup(auth, googleProvider);
+      navigate("/game");
+    } catch {
+      setError("Google Sign-Up failed");
     }
   };
 
   return (
     <div className="auth-page">
-      <h2>Sign up</h2>
+      <img src={logo} alt="Game Logo" className="logo" />
+
+      <h2>Sign Up</h2>
+
       <form onSubmit={handleSignup}>
         <input
           type="email"
@@ -41,16 +45,29 @@ export default function Signup() {
           onChange={(e) => setEmail(e.target.value)}
           required
         />
+
         <input
           type="password"
-          placeholder="Password (min 6 chars)"
+          placeholder="Password (min 6 characters)"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
         />
-        <button type="submit">Create account</button>
+
+        <button type="submit">Create Account</button>
       </form>
+
       {error && <p className="error">{error}</p>}
+
+      <div className="social-login-box">
+
+  <button className="social-btn google-style" onClick={googleSignup}>
+    <img src={require("../assets/social/google.png")} alt="google" />
+    Sign up with Google
+  </button>
+</div>
+
+
       <p>
         Already have an account? <Link to="/">Login</Link>
       </p>

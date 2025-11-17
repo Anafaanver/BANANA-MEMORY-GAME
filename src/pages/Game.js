@@ -165,7 +165,6 @@ export default function Game() {
 
           <p>Your Final Score: <b>{score}</b></p>
           <p>You Reached Level: <b>{Math.min(level - 1, MAX_LEVEL)}</b></p>
-          
 <h3 style={{ marginTop: 20, marginBottom: 10, color: "#333" }}>
   🏆 Top Players
 </h3>
