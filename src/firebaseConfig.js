@@ -1,5 +1,11 @@
+// src/firebaseConfig.js
 import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  setPersistence,
+  browserLocalPersistence,
+} from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
@@ -14,3 +20,11 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
+
+// Provider for Google Sign-In
+export const googleProvider = new GoogleAuthProvider();
+
+// Ensure local persistence (keeps session across reloads)
+setPersistence(auth, browserLocalPersistence).catch((err) => {
+  console.warn("Failed to set persistence:", err);
+});
