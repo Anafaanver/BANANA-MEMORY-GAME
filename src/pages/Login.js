@@ -5,6 +5,8 @@ import { auth, googleProvider } from "../firebaseConfig";
 import { useNavigate, Link } from "react-router-dom";
 import "../styles.css";
 import logo from "../assets/logo.png";
+import Cookies from "js-cookie";
+
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -16,7 +18,13 @@ export default function Login() {
     e.preventDefault();
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      navigate("/game");
+
+// Create cookie session
+Cookies.set("userSession", auth.currentUser.email, { expires: 1 }); 
+Cookies.set("loggedInAt", new Date().toISOString(), { expires: 1 });
+
+navigate("/game");
+
     } catch {
       setError("Invalid email or password");
     }
